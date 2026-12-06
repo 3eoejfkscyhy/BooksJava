@@ -1,7 +1,7 @@
 package com.books.spring.dtos;
 
 import com.books.spring.misc.BooksJavaConstants.*;
-import com.books.spring.models.UserBooks;
+import com.books.spring.models.UserBook;
 
 import jakarta.validation.constraints.*;
 
@@ -18,7 +18,7 @@ public record UserBookDTO (
     String isbn,
 
      @NotNull(message = ValidationMessages.BOOK_STATUS_REQUIRED)
-     UserBooks.Status readingStatus,
+     UserBook.Status readingStatus,
      
     @PositiveOrZero(message =  ValidationMessages.BOOK_LENGHT_VALID)
      Long lastReadTo,

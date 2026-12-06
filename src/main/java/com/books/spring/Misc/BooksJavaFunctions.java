@@ -85,7 +85,7 @@ public class BooksJavaFunctions {
         }
         return new UserDTO(userID, username,email,password,status,balance,reviewIds,collectionIds);
     }
-  
+  public static final String COMBINE_PATH(String PATH,String EXTRA) {return  PATH + EXTRA;}
 } 
   
 

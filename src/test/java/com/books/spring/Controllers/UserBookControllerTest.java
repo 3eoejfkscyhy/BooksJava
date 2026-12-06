@@ -1,5 +1,6 @@
 package com.books.spring.controllers;
 
+import static com.books.spring.misc.BooksJavaFunctions.COMBINE_PATH;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -16,7 +17,7 @@ import com.books.spring.dtos.UserBookDTO;
 import com.books.spring.exception.NotFoundException;
 import com.books.spring.misc.BooksJavaFunctions;
 import com.books.spring.misc.BooksJavaConstants.*;
-import com.books.spring.models.UserBooks;
+import com.books.spring.models.UserBook;
 import com.books.spring.services.UserBookService;
 
 @WebMvcTest(UserBookController.class)
@@ -28,8 +29,8 @@ class UserBookControllerTest {
      private UserBookService userBookService;
            @Test
     void getByIdReturnsTheUserBooksAsJson() throws Exception {
-        when(userBookService.getByUserID(1L)).thenReturn(List.of(userBook(1L, "9780345287793", UserBooks.Status.Rented, 78L,120L,false),
-                                                   userBook(1L, "9780141019703", UserBooks.Status.Owned, 65L,290L,false)));
+        when(userBookService.getByUserID(1L)).thenReturn(List.of(userBook(1L, "9780345287793", UserBook.Status.Rented, 78L,120L,false),
+                                                   userBook(1L, "9780141019703", UserBook.Status.Owned, 65L,290L,false)));
 
         mockMvc.perform(get("/api/user-books/user/1"))
                 .andExpect(status().isOk())
@@ -40,7 +41,7 @@ class UserBookControllerTest {
 
                 @Test 
      void createReturns201AndSavedUserBook() throws Exception{
-        UserBookDTO savedUserBook = userBook(1L, "9780345287793", UserBooks.Status.Rented, 78l,120L,false);
+        UserBookDTO savedUserBook = userBook(1L, "9780345287793", UserBook.Status.Rented, 78l,120L,false);
         when(userBookService.create(any())).thenReturn(savedUserBook);
 
         mockMvc.perform(post(Paths.USERBOOK_PATH )
@@ -92,7 +93,7 @@ class UserBookControllerTest {
 
          @Test 
      void getByIdReturns400WhenTheIdIsNotANumber() throws Exception{
-         mockMvc.perform(get(Paths.COMBINE_PATH("/api/user-books/user", Paths.NOT_A_NUMBER)))
+         mockMvc.perform(get(COMBINE_PATH("/api/user-books/user", Paths.NOT_A_NUMBER)))
     .andExpect(status().isBadRequest())
     .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
     .andExpect(jsonPath("$.detail").value("Failed to convert 'userID' with value: 'G'"));
@@ -104,7 +105,7 @@ class UserBookControllerTest {
     void getByIdReturns404ForAMissingUser() throws Exception {
         when(userBookService.getByUserID(Misc.INVALID_NUMBER)).thenThrow(new NotFoundException(ExceptionMessages.GIVEN_USER_NOT_FOUND.formatted(Misc.INVALID_NUMBER)));
 
-        mockMvc.perform(get(Paths.COMBINE_PATH("/api/user-books/user", Paths.INVALID_NUMBER_STRING)))
+        mockMvc.perform(get(COMBINE_PATH("/api/user-books/user", Paths.INVALID_NUMBER_STRING)))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value(Misc.NOT_FOUND))
@@ -124,7 +125,7 @@ class UserBookControllerTest {
 
           @Test
         void purchasingTheGivenBookSetsTheStatusToOwned() throws Exception {
-             when(userBookService.purchase(1L,"9780345287793")).thenReturn(userBook(1L, "9780345287793", UserBooks.Status.Owned, 0l,290L,false));
+             when(userBookService.purchase(1L,"9780345287793")).thenReturn(userBook(1L, "9780345287793", UserBook.Status.Owned, 0l,290L,false));
        mockMvc.perform(post("/api/user-books/user/1/book/9780345287793/purchase"))
                 .andExpect(status().isOk())
                 .andExpect((jsonPath("$.readingStatus").value("Owned")));
@@ -134,7 +135,7 @@ class UserBookControllerTest {
 
 
 
-             private static UserBookDTO userBook(Long userID, String isbn,UserBooks.Status readingStatus,Long lastReadTo,Long BookLenght, Boolean isDeleted) {
+             private static UserBookDTO userBook(Long userID, String isbn,UserBook.Status readingStatus,Long lastReadTo,Long BookLenght, Boolean isDeleted) {
         return new UserBookDTO(userID, isbn,readingStatus,lastReadTo,BookLenght,BooksJavaFunctions.percentageRead(lastReadTo,BookLenght),isDeleted);
     }
 

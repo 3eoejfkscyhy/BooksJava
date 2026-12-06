@@ -179,16 +179,14 @@ public final class BooksJavaConstants {
         public static final String INVALID_NUMBER_STRING =  "/985";
         public static final String ISBN =  "/9781616086282";
 
-        public static final String COMBINE_PATH(String PATH,String EXTRA) {return  PATH + EXTRA;}
+        
           private Paths() {}
     }
 
     
     public static final class Misc
     {
-        public static final String EMPTY_JSON = """
-                                                {}
-                                                 """;
+        public static final String EMPTY_JSON = "{}";
         public static final String AUTHOR_ID_STRING =  "authorID";
         public static final String COLLECTION_ID_STRING =  "COLLECTIONID";
         public static final String GENRE_ID_STRING =  "GENREID";

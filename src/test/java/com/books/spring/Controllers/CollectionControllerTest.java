@@ -1,5 +1,6 @@
 package com.books.spring.controllers;
 
+import static com.books.spring.misc.BooksJavaFunctions.COMBINE_PATH;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -94,7 +95,7 @@ class CollectionControllerTest {
 
         @Test 
      void getByIDReturns400WhenTheIdIsNotANumber() throws Exception{
-     mockMvc.perform(get(Paths.COMBINE_PATH(Paths.COLLECTION_PATH, Paths.NOT_A_NUMBER)))
+     mockMvc.perform(get(COMBINE_PATH(Paths.COLLECTION_PATH, Paths.NOT_A_NUMBER)))
     .andExpect(status().isBadRequest())
     .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
     .andExpect(jsonPath("$.detail").value("Failed to convert 'collectionID' with value: 'G'"));
@@ -106,7 +107,7 @@ class CollectionControllerTest {
     void getByIDReturns404ForAMissingCollection() throws Exception {
         when(collectionService.getByID(Misc.INVALID_NUMBER)).thenThrow(new NotFoundException(ExceptionMessages.GIVEN_COLLECTION_NOT_FOUND.formatted(Misc.INVALID_NUMBER)));
 
-        mockMvc.perform(get(Paths.COMBINE_PATH(Paths.COLLECTION_PATH, Paths.INVALID_NUMBER_STRING)))
+        mockMvc.perform(get(COMBINE_PATH(Paths.COLLECTION_PATH, Paths.INVALID_NUMBER_STRING)))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value(Misc.NOT_FOUND))

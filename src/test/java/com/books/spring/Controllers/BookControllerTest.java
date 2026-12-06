@@ -1,5 +1,6 @@
 package com.books.spring.controllers;
 
+import static com.books.spring.misc.BooksJavaFunctions.COMBINE_PATH;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -160,7 +161,7 @@ class BookControllerTest {
 
     @Test 
      void getByIdReturns409WhenTheIsbnIsNotANumber() throws Exception{
-     mockMvc.perform(get(Paths.COMBINE_PATH(Paths.BOOK_PATH, Paths.NOT_A_NUMBER)))
+     mockMvc.perform(get(COMBINE_PATH(Paths.BOOK_PATH, Paths.NOT_A_NUMBER)))
     .andExpect(status().isConflict())
     .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
     .andExpect(jsonPath("$.detail").value(ValidationMessages.ISBN_VALID_FORMAT));
@@ -172,7 +173,7 @@ class BookControllerTest {
     void getByIsbnReturns404ForAMissingBook() throws Exception {
         when(bookService.getByIsbn(Misc.ISBN_STRING)).thenThrow(new NotFoundException(ExceptionMessages.GIVEN_BOOK_NOT_FOUND.formatted(Misc.ISBN_STRING)));
 
-        mockMvc.perform(get(Paths.COMBINE_PATH(Paths.BOOK_PATH, Paths.ISBN)))
+        mockMvc.perform(get(COMBINE_PATH(Paths.BOOK_PATH, Paths.ISBN)))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value(Misc.NOT_FOUND))

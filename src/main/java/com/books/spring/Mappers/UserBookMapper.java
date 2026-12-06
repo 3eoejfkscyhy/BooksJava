@@ -1,7 +1,7 @@
 package com.books.spring.mappers;
 
 import com.books.spring.dtos.UserBookDTO;
-import com.books.spring.models.UserBooks;
+import com.books.spring.models.UserBook;
 
 import org.mapstruct.*;
 
@@ -9,9 +9,9 @@ import org.mapstruct.*;
 public interface UserBookMapper {
     @Mapping(target = "userID", source = "user.userID")
     @Mapping(target = "isbn", source = "book.isbn")
-    UserBookDTO toDto(UserBooks userBook);
+    UserBookDTO toDto(UserBook userBook);
 
     @Mapping(target = "user", ignore = true)
     @Mapping(target = "book", ignore = true)
-    UserBooks toEntity(UserBookDTO dto);
+    UserBook toEntity(UserBookDTO dto);
 } 

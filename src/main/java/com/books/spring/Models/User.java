@@ -52,6 +52,6 @@ public class User {
     @Builder.Default
     @OnDelete(action = OnDeleteAction.CASCADE)
     @OneToMany(mappedBy = "user")
-    private Set<UserBooks> UserSide = new HashSet<>();
+    private Set<UserBook> UserSide = new HashSet<>();
 
 }

@@ -80,7 +80,7 @@ public class Book {
     @Builder.Default
     @OnDelete(action = OnDeleteAction.CASCADE)
     @OneToMany(mappedBy = "book")
-    private Set<UserBooks> BookSide = new HashSet<>();
+    private Set<UserBook> BookSide = new HashSet<>();
 
     @Enumerated(EnumType.STRING)
     @Column(name = "book_type", nullable = false)

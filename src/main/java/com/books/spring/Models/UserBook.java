@@ -18,7 +18,7 @@ import jakarta.persistence.*;
 @Getter 
 @Setter
 @Builder
-public class UserBooks{
+public class UserBook{
  @Id
  @OnDelete(action = OnDeleteAction.CASCADE)
  @ManyToOne

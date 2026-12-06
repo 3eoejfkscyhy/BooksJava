@@ -4,6 +4,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static com.books.spring.misc.BooksJavaFunctions.COMBINE_PATH;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -15,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.books.spring.dtos.GenreDTO;
 import com.books.spring.exception.*;
 import com.books.spring.misc.BooksJavaConstants.*;
+
 import com.books.spring.services.GenreService;
 
 @WebMvcTest(GenreController.class)
@@ -89,7 +91,7 @@ class GenreControllerTest {
 
         @Test 
      void getByIdReturns400WhenTheIdIsNotANumber() throws Exception{
-         mockMvc.perform(get(Paths.COMBINE_PATH(Paths.GENRE_PATH, Paths.NOT_A_NUMBER)))
+         mockMvc.perform(get(COMBINE_PATH(Paths.GENRE_PATH, Paths.NOT_A_NUMBER)))
     .andExpect(status().isBadRequest())
     .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
     .andExpect(jsonPath("$.detail").value("Failed to convert 'genreID' with value: 'G'"));
@@ -101,7 +103,7 @@ class GenreControllerTest {
     void getByIdReturns404ForAMissingGenre() throws Exception {
         when(genreService.getByID(Misc.INVALID_NUMBER)).thenThrow(new NotFoundException(ExceptionMessages.GIVEN_GENRE_NOT_FOUND.formatted(Misc.INVALID_NUMBER)));
 
-        mockMvc.perform(get(Paths.COMBINE_PATH(Paths.GENRE_PATH, Paths.INVALID_NUMBER_STRING)))
+        mockMvc.perform(get(COMBINE_PATH(Paths.GENRE_PATH, Paths.INVALID_NUMBER_STRING)))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value(Misc.NOT_FOUND))

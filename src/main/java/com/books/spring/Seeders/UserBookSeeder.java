@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 import com.books.spring.misc.BooksJavaFunctions;
 import com.books.spring.misc.BooksJavaConstants.LogMessages;
 import com.books.spring.misc.BooksJavaConstants.SeederOrder;
-import com.books.spring.models.UserBooks;
-import com.books.spring.models.UserBooks.Status;
+import com.books.spring.models.UserBook;
+import com.books.spring.models.UserBook.Status;
 import com.books.spring.repositories.*;
 
 import lombok.RequiredArgsConstructor;
@@ -34,7 +34,7 @@ public class UserBookSeeder implements CommandLineRunner{
             return;
         }
  
-   UserBooks Link1 = UserBooks.builder()
+   UserBook Link1 = UserBook.builder()
   .user(BooksJavaFunctions.findUserSeeder(userRepo,1L))
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857"))
   .readingStatus(Status.Owned)
@@ -43,7 +43,7 @@ public class UserBookSeeder implements CommandLineRunner{
   .readingPercentage(BooksJavaFunctions.percentageRead(30L,BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength()))
   .build();
 
-   UserBooks Link2 = UserBooks.builder()
+   UserBook Link2 = UserBook.builder()
   .user(BooksJavaFunctions.findUserSeeder(userRepo,3L))
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857"))
   .readingStatus(Status.Wishlisted)
@@ -52,7 +52,7 @@ public class UserBookSeeder implements CommandLineRunner{
  .readingPercentage(BooksJavaFunctions.percentageRead(0L,BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength()))
   .build();
 
-   UserBooks Link3 = UserBooks.builder()
+   UserBook Link3 = UserBook.builder()
   .user(BooksJavaFunctions.findUserSeeder(userRepo,3L))
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320")) 
   .readingStatus(Status.PreviouslyOwned)
@@ -61,7 +61,7 @@ public class UserBookSeeder implements CommandLineRunner{
   .readingPercentage(BooksJavaFunctions.percentageRead(68L,BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320").getBookLength()))
   .build();
 
-   UserBooks Link4 = UserBooks.builder()
+   UserBook Link4 = UserBook.builder()
   .user(BooksJavaFunctions.findUserSeeder(userRepo,2L))
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320"))
   .readingStatus(Status.Read)
@@ -71,7 +71,7 @@ public class UserBookSeeder implements CommandLineRunner{
 
   .build();
 
-   UserBooks Link5 = UserBooks.builder()
+   UserBook Link5 = UserBook.builder()
   .user(BooksJavaFunctions.findUserSeeder(userRepo,4L))
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320"))
   .readingStatus(Status.Wishlisted)

@@ -36,7 +36,7 @@ public class Rental {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "previous_status")
-    private UserBooks.Status previousStatus;
+    private UserBook.Status previousStatus;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @OnDelete(action = OnDeleteAction.CASCADE)

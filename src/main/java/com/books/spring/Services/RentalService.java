@@ -59,7 +59,7 @@ public class RentalService {
         rental.setRentedAt(rentedAt);
         rental.setDueAt(rentedAt.plusDays(ValidationRules.RENTAL_LENGHT));
         rental.setStatus(Rental.RentalStatus.Active);
-        UserBooks.Status previousStatus = userBookService.markRented(user.getUserID(), book.getIsbn());
+        UserBook.Status previousStatus = userBookService.markRented(user.getUserID(), book.getIsbn());
         rental.setPreviousStatus(previousStatus);
         user.setBalance(user.getBalance().subtract(book.getRentalPrice()));
         userRepository.save(user);

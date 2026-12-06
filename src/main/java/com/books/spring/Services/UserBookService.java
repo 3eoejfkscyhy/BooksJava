@@ -41,9 +41,9 @@ public class UserBookService {
         }
 
         UserBookId id = new UserBookId(userID, isbn);
-        UserBooks userBook = userBookRepository.findById(id).orElse(null);
+        UserBook userBook = userBookRepository.findById(id).orElse(null);
 
-        if(userBook != null && (userBook.getReadingStatus() != UserBooks.Status.Wishlisted && userBook.getReadingStatus() != UserBooks.Status.PreviouslyOwned) && !userBook.getIsDeleted()) {
+        if(userBook != null && (userBook.getReadingStatus() != UserBook.Status.Wishlisted && userBook.getReadingStatus() != UserBook.Status.PreviouslyOwned) && !userBook.getIsDeleted()) {
             throw new ConflictException(ExceptionMessages.BOOK_IS_ALREADY_OWNED_BY_USER);
         }
         if(user.getBalance().compareTo(book.getPrice()) < 0) {
@@ -54,15 +54,15 @@ public class UserBookService {
         userRepository.save(user);
 
         if(userBook == null) {
-            userBook = UserBooks.builder()
+            userBook = UserBook.builder()
                     .user(user)
                     .book(book)
-                    .readingStatus(UserBooks.Status.Owned)
+                    .readingStatus(UserBook.Status.Owned)
                     .build();
         }
         else {
             userBook.setIsDeleted(false);
-            userBook.setReadingStatus(UserBooks.Status.Owned);
+            userBook.setReadingStatus(UserBook.Status.Owned);
             userBook.setBookLength(book.getBookLength());
         }
 
@@ -74,20 +74,20 @@ public class UserBookService {
         Book book = BooksJavaFunctions.findBook(bookRepository,dto.isbn());
         UserBookId id = new UserBookId(user.getUserID(), book.getIsbn());
 
-        if(dto.readingStatus() == UserBooks.Status.Owned || dto.readingStatus() == UserBooks.Status.Rented) {
+        if(dto.readingStatus() == UserBook.Status.Owned || dto.readingStatus() == UserBook.Status.Rented) {
             throw new BadRequestException(ExceptionMessages.INVALID_READING_STATUS);
         }
-        if(book.getBookType() == Book.BookType.EBook && dto.readingStatus() == UserBooks.Status.Read) {
+        if(book.getBookType() == Book.BookType.EBook && dto.readingStatus() == UserBook.Status.Read) {
             throw new BadRequestException(ExceptionMessages.INVALID_READING_STATUS);
         }
 
-        UserBooks userBook = userBookRepository.findById(id).orElse(null);
+        UserBook userBook = userBookRepository.findById(id).orElse(null);
 
         if(userBook != null && !userBook.getIsDeleted()) {
             throw new ConflictException(ExceptionMessages.USER_HAS_BOOK_IN_READING_LIST);
         }
          if(userBook == null) {
-             userBook = UserBooks.builder()
+             userBook = UserBook.builder()
                      .user(user)
                      .book(book)
                      .readingStatus(dto.readingStatus())
@@ -111,18 +111,18 @@ public class UserBookService {
         Book book = BooksJavaFunctions.findBook(bookRepository, isbn);
         Long bookPages = book.getBookLength();
 
-        UserBooks userBook = userBookRepository.findById(userBookID)
+        UserBook userBook = userBookRepository.findById(userBookID)
                 .filter(relation -> !relation.getIsDeleted())
                 .orElseThrow(() -> new NotFoundException(ExceptionMessages.USER_BOOK_RELATIONSHIP_NOT_FOUND));
-        UserBooks.Status currentStatus = userBook.getReadingStatus();
+        UserBook.Status currentStatus = userBook.getReadingStatus();
 
         if(book.getBookType() == Book.BookType.EBook) {
-            if(currentStatus != UserBooks.Status.Owned && currentStatus != UserBooks.Status.Rented) {
+            if(currentStatus != UserBook.Status.Owned && currentStatus != UserBook.Status.Rented) {
                 throw new ConflictException(ExceptionMessages.BOOK_IS_NOT_AVAILABLE_TO_USER);
             }
         }
         else {
-            if (currentStatus != UserBooks.Status.Wishlisted && currentStatus != UserBooks.Status.PreviouslyOwned && currentStatus != UserBooks.Status.Read) {
+            if (currentStatus != UserBook.Status.Wishlisted && currentStatus != UserBook.Status.PreviouslyOwned && currentStatus != UserBook.Status.Read) {
                 throw new BadRequestException(ExceptionMessages.INVALID_READING_STATUS);
             }
         }
@@ -132,7 +132,7 @@ public class UserBookService {
                  if(lastReadTo>bookPages) {
             throw new ConflictException(ExceptionMessages.GIVEN_READ_PAGE_MORE_THAN_AVAILABLE);
         }
-                if(currentStatus == UserBooks.Status.PreviouslyOwned || currentStatus == UserBooks.Status.Wishlisted) {
+                if(currentStatus == UserBook.Status.PreviouslyOwned || currentStatus == UserBook.Status.Wishlisted) {
              throw new ConflictException(ExceptionMessages.CANT_UPDATE_WISHLISTED_PREVIOUSLY_OWNED_LAST_READ_PAGE);
         }
         userBook.setLastReadTo(lastReadTo);
@@ -144,25 +144,25 @@ public class UserBookService {
     }
 
 
-    public UserBooks.Status markRented(Long userID, String isbn) {
+    public UserBook.Status markRented(Long userID, String isbn) {
         User user = BooksJavaFunctions.findUser(userRepository, userID);
         Book book = BooksJavaFunctions.findBook(bookRepository, isbn);
 
         UserBookId id = new UserBookId(userID, isbn);
 
-        UserBooks userBook = userBookRepository.findById(id).orElse(null);
-        UserBooks.Status previousStatus = null;
+        UserBook userBook = userBookRepository.findById(id).orElse(null);
+        UserBook.Status previousStatus = null;
 
         if (userBook == null) {
-            userBook = UserBooks.builder()
+            userBook = UserBook.builder()
                     .user(user)
                     .book(book)
-                    .readingStatus(UserBooks.Status.Rented)
+                    .readingStatus(UserBook.Status.Rented)
                     .build();
         } else {
             previousStatus = userBook.getIsDeleted() ? null : userBook.getReadingStatus();
             userBook.setIsDeleted(false);
-            userBook.setReadingStatus(UserBooks.Status.Rented);
+            userBook.setReadingStatus(UserBook.Status.Rented);
         }
 
         userBookRepository.save(userBook);
@@ -170,9 +170,9 @@ public class UserBookService {
     }
 
     public void restoreStatus(Long userID, String isbn,
-                              UserBooks.Status previousStatus) {
+                              UserBook.Status previousStatus) {
         UserBookId id = new UserBookId(userID, isbn);
-        UserBooks userBook = userBookRepository.findById(id).orElse(null);
+        UserBook userBook = userBookRepository.findById(id).orElse(null);
 
         if (previousStatus == null) {
             if (userBook != null) {
@@ -186,7 +186,7 @@ public class UserBookService {
             User user = BooksJavaFunctions.findUser(userRepository, userID);
             Book book = BooksJavaFunctions.findBook(bookRepository, isbn);
 
-            userBook = UserBooks.builder()
+            userBook = UserBook.builder()
                     .user(user)
                     .book(book)
                     .build();
@@ -198,11 +198,11 @@ public class UserBookService {
 
     public void delete(Long userID, String isbn) {
         UserBookId userBookID = new UserBookId(userID, isbn);
-        UserBooks userBook = userBookRepository.findById(userBookID)
+        UserBook userBook = userBookRepository.findById(userBookID)
                 .orElseThrow(() -> new NotFoundException(
                         ExceptionMessages.USER_BOOK_RELATIONSHIP_NOT_FOUND));
 
-        if(userBook.getReadingStatus() == UserBooks.Status.Rented) {
+        if(userBook.getReadingStatus() == UserBook.Status.Rented) {
             throw new ConflictException(ExceptionMessages.CANNOT_DELETE_RENTED_BOOK);
         }
         userBook.setIsDeleted(true);
