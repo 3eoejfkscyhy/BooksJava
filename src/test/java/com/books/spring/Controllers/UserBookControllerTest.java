@@ -1,4 +1,4 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -11,12 +11,13 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.*;
 import java.util.*;
 import org.springframework.test.web.servlet.MockMvc;
-import com.books.spring.DTOs.UserBookDTO;
-import com.books.spring.Exception.NotFoundException;
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Misc.BooksJavaFunctions;
-import com.books.spring.Models.UserBooks;
-import com.books.spring.Services.UserBookService;
+
+import com.books.spring.dtos.UserBookDTO;
+import com.books.spring.exception.NotFoundException;
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.models.UserBooks;
+import com.books.spring.services.UserBookService;
 
 @WebMvcTest(UserBookController.class)
 class UserBookControllerTest {
@@ -27,8 +28,8 @@ class UserBookControllerTest {
      private UserBookService userBookService;
            @Test
     void getByIdReturnsTheUserBooksAsJson() throws Exception {
-        when(userBookService.getByUserID(1L)).thenReturn(List.of(userBook(1L, "9780345287793", UserBooks.Status.Rented, 78l,false,120L),
-                                                   userBook(1L, "9780141019703", UserBooks.Status.Owned, 65l,false,290L)));
+        when(userBookService.getByUserID(1L)).thenReturn(List.of(userBook(1L, "9780345287793", UserBooks.Status.Rented, 78L,120L,false),
+                                                   userBook(1L, "9780141019703", UserBooks.Status.Owned, 65L,290L,false)));
 
         mockMvc.perform(get("/api/user-books/user/1"))
                 .andExpect(status().isOk())
@@ -39,7 +40,7 @@ class UserBookControllerTest {
 
                 @Test 
      void createReturns201AndSavedUserBook() throws Exception{
-        UserBookDTO savedUserBook = userBook(1L, "9780345287793", UserBooks.Status.Rented, 78l,false,120L);
+        UserBookDTO savedUserBook = userBook(1L, "9780345287793", UserBooks.Status.Rented, 78l,120L,false);
         when(userBookService.create(any())).thenReturn(savedUserBook);
 
         mockMvc.perform(post(Paths.USERBOOK_PATH )
@@ -67,7 +68,7 @@ class UserBookControllerTest {
     .andExpect(status().isBadRequest())
     .andExpect(jsonPath("$.errors.userID").value(ValidationMessages.USER_ID_REQUIRED))
     .andExpect(jsonPath("$.errors.isbn").value(ValidationMessages.ISBN_REQUIRED))
-    .andExpect(jsonPath("$.errors.lastReadTo").value(ValidationMessages.LAST_READ_PAGE_REQUIRED));
+    .andExpect(jsonPath("$.errors.readingStatus").value(ValidationMessages.BOOK_STATUS_REQUIRED));
     verifyNoInteractions(userBookService);
      }
 
@@ -79,15 +80,12 @@ class UserBookControllerTest {
  {
   "userID": -1,
   "isbn": "8120345287793",
-  "readingStatus": "Rented",
-  "lastReadTo": -278
+  "readingStatus": "Rented"
     }
         """))
     .andExpect(status().isBadRequest())
     .andExpect(jsonPath("$.errors.userID").value(ValidationMessages.USER_ID_VALID))
-    .andExpect(jsonPath("$.errors.isbn").value(ValidationMessages.ISBN_VALID_FORMAT))
-    .andExpect(jsonPath("$.errors.lastReadTo").value(ValidationMessages.BOOK_LENGHT_VALID));
-
+    .andExpect(jsonPath("$.errors.isbn").value(ValidationMessages.ISBN_VALID_FORMAT));
     verifyNoInteractions(userBookService);
      }
 
@@ -126,7 +124,7 @@ class UserBookControllerTest {
 
           @Test
         void purchasingTheGivenBookSetsTheStatusToOwned() throws Exception {
-             when(userBookService.purchase(1L,"9780345287793")).thenReturn(userBook(1L, "9780345287793", UserBooks.Status.Owned, 0l,false,290L));
+             when(userBookService.purchase(1L,"9780345287793")).thenReturn(userBook(1L, "9780345287793", UserBooks.Status.Owned, 0l,290L,false));
        mockMvc.perform(post("/api/user-books/user/1/book/9780345287793/purchase"))
                 .andExpect(status().isOk())
                 .andExpect((jsonPath("$.readingStatus").value("Owned")));
@@ -136,8 +134,8 @@ class UserBookControllerTest {
 
 
 
-             private static UserBookDTO userBook(Long userID, String isbn,UserBooks.Status readingStatus,Long lastReadTo, Boolean isDeleted, Long BookLenght) {
-        return new UserBookDTO(userID, isbn,readingStatus,lastReadTo,BooksJavaFunctions.percentageRead(lastReadTo,BookLenght),isDeleted);
+             private static UserBookDTO userBook(Long userID, String isbn,UserBooks.Status readingStatus,Long lastReadTo,Long BookLenght, Boolean isDeleted) {
+        return new UserBookDTO(userID, isbn,readingStatus,lastReadTo,BookLenght,BooksJavaFunctions.percentageRead(lastReadTo,BookLenght),isDeleted);
     }
 
 

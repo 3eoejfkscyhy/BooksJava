@@ -1,18 +1,19 @@
-package com.books.spring.Services;
+package com.books.spring.services;
 
-import com.books.spring.DTOs.RentalDTO;
-import com.books.spring.DTOs.RentalRequestDTO;
-import com.books.spring.Mappers.RentalMapper;
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
-import com.books.spring.Misc.BooksJavaConstants.ValidationRules;
-import com.books.spring.Misc.BooksJavaFunctions;
-import com.books.spring.Models.*;
-import com.books.spring.Models.Rental.RentalStatus;
-import com.books.spring.Repositories.*;
+import com.books.spring.dtos.RentalDTO;
+import com.books.spring.dtos.RentalRequestDTO;
+import com.books.spring.exception.*;
+import com.books.spring.mappers.RentalMapper;
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.misc.BooksJavaConstants.ValidationRules;
+import com.books.spring.models.*;
+import com.books.spring.models.Rental.RentalStatus;
+import com.books.spring.repositories.*;
+
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import com.books.spring.Exception.*;
 
 import java.time.LocalDateTime;
 import java.util.List;

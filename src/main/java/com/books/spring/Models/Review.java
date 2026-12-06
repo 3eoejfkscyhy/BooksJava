@@ -1,4 +1,4 @@
-package com.books.spring.Models;
+package com.books.spring.models;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

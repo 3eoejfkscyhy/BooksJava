@@ -1,8 +1,9 @@
-package com.books.spring.Mappers;
+package com.books.spring.mappers;
 
-import com.books.spring.DTOs.GenreDTO;
-import com.books.spring.Models.Book;
-import com.books.spring.Models.Genre;
+import com.books.spring.dtos.GenreDTO;
+import com.books.spring.models.Book;
+import com.books.spring.models.Genre;
+
 import org.mapstruct.*;
 
 import java.util.Set;

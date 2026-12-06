@@ -1,4 +1,4 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -11,10 +11,11 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.*;
 import java.time.LocalDateTime;
 import org.springframework.test.web.servlet.MockMvc;
-import com.books.spring.DTOs.RentalDTO;
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Models.Rental;
-import com.books.spring.Services.RentalService;
+
+import com.books.spring.dtos.RentalDTO;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.models.Rental;
+import com.books.spring.services.RentalService;
 
 @WebMvcTest(RentalController.class)
 class RentalControllerTest {

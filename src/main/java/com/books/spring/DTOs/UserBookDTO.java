@@ -1,7 +1,8 @@
-package com.books.spring.DTOs;
+package com.books.spring.dtos;
 
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Models.UserBooks;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.models.UserBooks;
+
 import jakarta.validation.constraints.*;
 
 public record UserBookDTO (
@@ -16,12 +17,14 @@ public record UserBookDTO (
     @NotBlank(message = ValidationMessages.ISBN_REQUIRED)
     String isbn,
 
-     @NotNull
+     @NotNull(message = ValidationMessages.BOOK_STATUS_REQUIRED)
      UserBooks.Status readingStatus,
-
-    @NotNull(message = ValidationMessages.LAST_READ_PAGE_REQUIRED)
+     
     @PositiveOrZero(message =  ValidationMessages.BOOK_LENGHT_VALID)
      Long lastReadTo,
+
+     @Positive(message = ValidationMessages.BOOK_LENGHT_VALID)
+     Long bookLength,
 
      String readingPercentage,
      Boolean isDeleted

@@ -1,7 +1,8 @@
-package com.books.spring.Repositories;
+package com.books.spring.repositories;
 
-import com.books.spring.Misc.UserBookId;
-import com.books.spring.Models.UserBooks;
+import com.books.spring.misc.UserBookId;
+import com.books.spring.models.UserBooks;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

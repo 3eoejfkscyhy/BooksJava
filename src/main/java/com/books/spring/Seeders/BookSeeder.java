@@ -1,4 +1,4 @@
-package com.books.spring.Seeders;
+package com.books.spring.seeders;
 
 import java.math.BigDecimal;
 import  java.util.*;
@@ -6,10 +6,11 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import com.books.spring.Misc.BooksJavaConstants.LogMessages;
-import com.books.spring.Misc.BooksJavaConstants.SeederOrder;
-import com.books.spring.Models.*;
-import com.books.spring.Repositories.*;
+import com.books.spring.misc.BooksJavaConstants.LogMessages;
+import com.books.spring.misc.BooksJavaConstants.SeederOrder;
+import com.books.spring.models.*;
+import com.books.spring.repositories.*;
+
 import  lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 

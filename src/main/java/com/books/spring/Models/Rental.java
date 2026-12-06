@@ -1,4 +1,4 @@
-package com.books.spring.Models;
+package com.books.spring.models;
 
 import jakarta.persistence.*;
 import lombok.*;

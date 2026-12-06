@@ -1,7 +1,8 @@
-package com.books.spring.DTOs;
+package com.books.spring.dtos;
+
+import com.books.spring.misc.BooksJavaConstants.*;
 
 import jakarta.validation.constraints.*;
-import com.books.spring.Misc.BooksJavaConstants.*;
 
 public record RegisterUserDTO( 
     @NotBlank(message = ValidationMessages.USERNAME_REQUIRED)

@@ -1,12 +1,13 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
-import com.books.spring.DTOs.AuthorDTO;
-import com.books.spring.Services.AuthorService;
+import com.books.spring.dtos.AuthorDTO;
+import com.books.spring.misc.BooksJavaConstants.Paths;
+import com.books.spring.services.AuthorService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.books.spring.Misc.BooksJavaConstants.Paths;
 
 import java.util.List;
 

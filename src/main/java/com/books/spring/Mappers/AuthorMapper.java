@@ -1,8 +1,8 @@
-package com.books.spring.Mappers;
+package com.books.spring.mappers;
 
-import com.books.spring.DTOs.AuthorDTO;
-import com.books.spring.Models.Author;
-import com.books.spring.Models.Book;
+import com.books.spring.dtos.AuthorDTO;
+import com.books.spring.models.Author;
+import com.books.spring.models.Book;
 
 import org.mapstruct.*;
 

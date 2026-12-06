@@ -1,4 +1,4 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.any;
@@ -13,14 +13,16 @@ import org.springframework.test.context.bean.override.mockito.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
-import com.books.spring.Misc.BooksJavaFunctions;
+
 import org.springframework.test.web.servlet.MockMvc;
-import com.books.spring.DTOs.BookDTO;
-import com.books.spring.DTOs.FreePeriodDTO;
-import com.books.spring.Exception.NotFoundException;
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Models.Book;
-import com.books.spring.Services.BookService;
+
+import com.books.spring.dtos.BookDTO;
+import com.books.spring.dtos.FreePeriodDTO;
+import com.books.spring.exception.NotFoundException;
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.models.Book;
+import com.books.spring.services.BookService;
 
 
 
@@ -185,7 +187,6 @@ class BookControllerTest {
         verify(bookService).delete("9780345287793");
     }
 
- //Try in services to do these ones and fix this
     @Test 
      void putFreePeriodSetsAFreePeriod() throws Exception{
         FreePeriodDTO freePeriod = new FreePeriodDTO(LocalDateTime.of(

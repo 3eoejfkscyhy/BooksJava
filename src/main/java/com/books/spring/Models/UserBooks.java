@@ -1,11 +1,13 @@
-package com.books.spring.Models;
+package com.books.spring.models;
 
-import com.books.spring.Misc.BooksJavaConstants;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.*;
 import org.hibernate.annotations.*;
-import com.books.spring.Misc.UserBookId;
+
+import com.books.spring.misc.BooksJavaConstants;
+import com.books.spring.misc.UserBookId;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -37,9 +39,12 @@ public class UserBooks{
     @Column(name = "status")
     private Status readingStatus;
 
-     @NotNull(message = BooksJavaConstants.ValidationMessages.LAST_READ_PAGE_REQUIRED)
+     @Builder.Default
      @PositiveOrZero(message = BooksJavaConstants.ValidationMessages.BOOK_LENGHT_VALID)
-    public Long lastReadTo;
+     public Long lastReadTo = 0L;
+
+    @Column(name = "book_length", nullable = false)
+    private Long bookLength;
 
     public String readingPercentage;
 

@@ -1,4 +1,4 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -12,11 +12,12 @@ import org.springframework.test.context.bean.override.mockito.*;
 import java.math.BigDecimal;
 import java.util.*;
 import org.springframework.test.web.servlet.MockMvc;
-import com.books.spring.DTOs.ReviewDTO;
-import com.books.spring.Exception.NotFoundException;
-import com.books.spring.Misc.BooksJavaFunctions;
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Services.ReviewService;
+
+import com.books.spring.dtos.ReviewDTO;
+import com.books.spring.exception.NotFoundException;
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.services.ReviewService;
 
 @WebMvcTest(ReviewController.class)
 class ReviewControllerTest {

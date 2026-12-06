@@ -1,15 +1,17 @@
-package com.books.spring.Seeders;
+package com.books.spring.seeders;
 
 import  java.util.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import com.books.spring.Misc.BooksJavaFunctions;
-import com.books.spring.Misc.BooksJavaConstants.LogMessages;
-import com.books.spring.Misc.BooksJavaConstants.SeederOrder;
-import com.books.spring.Models.UserBooks;
-import com.books.spring.Models.UserBooks.Status;
-import com.books.spring.Repositories.*;
+
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.BooksJavaConstants.LogMessages;
+import com.books.spring.misc.BooksJavaConstants.SeederOrder;
+import com.books.spring.models.UserBooks;
+import com.books.spring.models.UserBooks.Status;
+import com.books.spring.repositories.*;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -37,6 +39,7 @@ public class UserBookSeeder implements CommandLineRunner{
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857"))
   .readingStatus(Status.Owned)
   .lastReadTo(30L)
+  .bookLength(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength())
   .readingPercentage(BooksJavaFunctions.percentageRead(30L,BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength()))
   .build();
 
@@ -45,6 +48,7 @@ public class UserBookSeeder implements CommandLineRunner{
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857"))
   .readingStatus(Status.Wishlisted)
   .lastReadTo(0L)
+  .bookLength(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength())
  .readingPercentage(BooksJavaFunctions.percentageRead(0L,BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength()))
   .build();
 
@@ -53,6 +57,7 @@ public class UserBookSeeder implements CommandLineRunner{
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320")) 
   .readingStatus(Status.PreviouslyOwned)
   .lastReadTo(68L)
+  .bookLength(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320").getBookLength())
   .readingPercentage(BooksJavaFunctions.percentageRead(68L,BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320").getBookLength()))
   .build();
 
@@ -61,6 +66,7 @@ public class UserBookSeeder implements CommandLineRunner{
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320"))
   .readingStatus(Status.Read)
   .lastReadTo(208L)
+    .bookLength(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320").getBookLength())
     .readingPercentage(BooksJavaFunctions.percentageRead(208L,BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320").getBookLength()))
 
   .build();
@@ -70,6 +76,7 @@ public class UserBookSeeder implements CommandLineRunner{
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320"))
   .readingStatus(Status.Wishlisted)
   .lastReadTo(102L)
+    .bookLength(BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320").getBookLength())
   .readingPercentage(BooksJavaFunctions.percentageRead(102L,BooksJavaFunctions.findBookSeeder(bookRepo,"9789545280320").getBookLength()))
   .build();
 

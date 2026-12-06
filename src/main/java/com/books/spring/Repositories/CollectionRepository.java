@@ -1,9 +1,10 @@
-package com.books.spring.Repositories;
+package com.books.spring.repositories;
 
-import com.books.spring.Models.Collection;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import com.books.spring.models.Collection;
 
 @Repository 
 public interface CollectionRepository extends JpaRepository<Collection,Long> {

@@ -1,7 +1,8 @@
-package com.books.spring.Mappers;
+package com.books.spring.mappers;
 
-import com.books.spring.DTOs.BookDTO;
-import com.books.spring.Models.*;
+import com.books.spring.dtos.BookDTO;
+import com.books.spring.models.*;
+
 import org.mapstruct.*;
 
 import java.util.Set;

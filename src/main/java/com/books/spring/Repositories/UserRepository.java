@@ -1,10 +1,11 @@
-package com.books.spring.Repositories;
+package com.books.spring.repositories;
 
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import com.books.spring.Models.User;
+
+import com.books.spring.models.User;
 
 @Repository 
 public interface UserRepository extends JpaRepository<User,Long> {

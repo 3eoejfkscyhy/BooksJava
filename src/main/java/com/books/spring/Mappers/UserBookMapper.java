@@ -1,7 +1,8 @@
-package com.books.spring.Mappers;
+package com.books.spring.mappers;
 
-import com.books.spring.DTOs.UserBookDTO;
-import com.books.spring.Models.UserBooks;
+import com.books.spring.dtos.UserBookDTO;
+import com.books.spring.models.UserBooks;
+
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")

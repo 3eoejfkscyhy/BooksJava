@@ -1,9 +1,9 @@
-package com.books.spring.DTOs;
+package com.books.spring.dtos;
 
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
-import com.books.spring.Misc.BooksJavaConstants.ValidationMessages;
+import com.books.spring.misc.BooksJavaConstants.ValidationMessages;
 
 public record FreePeriodDTO(
  

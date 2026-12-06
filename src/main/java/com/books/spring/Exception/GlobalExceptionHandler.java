@@ -1,4 +1,4 @@
-package com.books.spring.Exception;
+package com.books.spring.exception;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

@@ -1,16 +1,17 @@
-package com.books.spring.Services;
+package com.books.spring.services;
 
-import com.books.spring.DTOs.BookDTO;
-import com.books.spring.DTOs.FreePeriodDTO;
-import com.books.spring.Mappers.BookMapper;
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
-import com.books.spring.Misc.BooksJavaFunctions;
-import com.books.spring.Models.*;
-import com.books.spring.Repositories.BookRepository;
+import com.books.spring.dtos.BookDTO;
+import com.books.spring.dtos.FreePeriodDTO;
+import com.books.spring.exception.*;
+import com.books.spring.mappers.BookMapper;
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.models.*;
+import com.books.spring.repositories.BookRepository;
+
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import com.books.spring.Exception.*;
 
 import java.util.List;
 import java.util.Set;

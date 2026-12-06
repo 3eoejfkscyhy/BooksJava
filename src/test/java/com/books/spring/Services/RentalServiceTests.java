@@ -1,4 +1,4 @@
-package com.books.spring.Services;
+package com.books.spring.services;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -11,12 +11,13 @@ import java.util.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
-import com.books.spring.DTOs.RentalDTO;
-import com.books.spring.Exception.NotFoundException;
-import com.books.spring.Mappers.RentalMapper;
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
-import com.books.spring.Models.Rental;
-import com.books.spring.Repositories.RentalRepository;
+
+import com.books.spring.dtos.RentalDTO;
+import com.books.spring.exception.NotFoundException;
+import com.books.spring.mappers.RentalMapper;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.models.Rental;
+import com.books.spring.repositories.RentalRepository;
 
 @ExtendWith(MockitoExtension.class)
 public class RentalServiceTests {

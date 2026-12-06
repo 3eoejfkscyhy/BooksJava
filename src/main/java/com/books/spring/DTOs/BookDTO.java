@@ -1,7 +1,8 @@
-package com.books.spring.DTOs;
+package com.books.spring.dtos;
 
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Models.Book;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.models.Book;
+
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

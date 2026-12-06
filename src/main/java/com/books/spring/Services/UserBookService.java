@@ -1,16 +1,18 @@
-package com.books.spring.Services;
+package com.books.spring.services;
 
-import com.books.spring.DTOs.UserBookDTO;
-import com.books.spring.Mappers.UserBookMapper;
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
-import com.books.spring.Misc.UserBookId;
-import  com.books.spring.Misc.BooksJavaFunctions;
-import com.books.spring.Models.*;
-import com.books.spring.Repositories.*;
+import com.books.spring.dtos.UserBookDTO;
+import com.books.spring.dtos.UserBookCreateDTO;
+import com.books.spring.exception.*;
+import com.books.spring.mappers.UserBookMapper;
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.UserBookId;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.models.*;
+import com.books.spring.repositories.*;
+
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import com.books.spring.Exception.*;
 
 import java.util.List;
 
@@ -39,9 +41,9 @@ public class UserBookService {
         }
 
         UserBookId id = new UserBookId(userID, isbn);
-        UserBooks userBooks = userBookRepository.findById(id).orElse(null);
+        UserBooks userBook = userBookRepository.findById(id).orElse(null);
 
-        if(userBooks != null && (userBooks.getReadingStatus() != UserBooks.Status.Wishlisted && userBooks.getReadingStatus() != UserBooks.Status.PreviouslyOwned) && !userBooks.getIsDeleted()) {
+        if(userBook != null && (userBook.getReadingStatus() != UserBooks.Status.Wishlisted && userBook.getReadingStatus() != UserBooks.Status.PreviouslyOwned) && !userBook.getIsDeleted()) {
             throw new ConflictException(ExceptionMessages.BOOK_IS_ALREADY_OWNED_BY_USER);
         }
         if(user.getBalance().compareTo(book.getPrice()) < 0) {
@@ -51,22 +53,23 @@ public class UserBookService {
         user.setBalance(user.getBalance().subtract(book.getPrice()));
         userRepository.save(user);
 
-        if(userBooks == null) {
-            userBooks = UserBooks.builder()
+        if(userBook == null) {
+            userBook = UserBooks.builder()
                     .user(user)
                     .book(book)
                     .readingStatus(UserBooks.Status.Owned)
                     .build();
         }
         else {
-            userBooks.setIsDeleted(false);
-            userBooks.setReadingStatus(UserBooks.Status.Owned);
+            userBook.setIsDeleted(false);
+            userBook.setReadingStatus(UserBooks.Status.Owned);
+            userBook.setBookLength(book.getBookLength());
         }
 
-        return userBookMapper.toDto(userBookRepository.save(userBooks));
+        return userBookMapper.toDto(userBookRepository.save(userBook));
     }
 
-    public UserBookDTO create(UserBookDTO dto) {
+    public UserBookDTO create(UserBookCreateDTO dto) {
         User user = BooksJavaFunctions.findUser(userRepository,dto.userID());
         Book book = BooksJavaFunctions.findBook(bookRepository,dto.isbn());
         UserBookId id = new UserBookId(user.getUserID(), book.getIsbn());
@@ -83,29 +86,27 @@ public class UserBookService {
         if(userBook != null && !userBook.getIsDeleted()) {
             throw new ConflictException(ExceptionMessages.USER_HAS_BOOK_IN_READING_LIST);
         }
-         if(dto.lastReadTo() > book.getBookLength()) {
-            throw new ConflictException(ExceptionMessages.GIVEN_READ_PAGE_MORE_THAN_AVAILABLE);
-        }
          if(userBook == null) {
              userBook = UserBooks.builder()
                      .user(user)
                      .book(book)
                      .readingStatus(dto.readingStatus())
-                     .lastReadTo(dto.lastReadTo())
-                     .readingPercentage(BooksJavaFunctions.percentageRead(dto.lastReadTo(), book.getBookLength()))
+                     .lastReadTo(0L)
+                     .readingPercentage(BooksJavaFunctions.percentageRead(0L, book.getBookLength()))
                      .build();
          }
          else {
              userBook.setIsDeleted(false);
              userBook.setReadingStatus(dto.readingStatus());
-             userBook.setLastReadTo(dto.lastReadTo());
-             userBook.setReadingPercentage(BooksJavaFunctions.percentageRead(dto.lastReadTo(), book.getBookLength()));
+             userBook.setLastReadTo(0L);
+             userBook.setBookLength(book.getBookLength());
+             userBook.setReadingPercentage(BooksJavaFunctions.percentageRead(0L, book.getBookLength()));
          }
 
         return userBookMapper.toDto(userBookRepository.save(userBook));
     }
 
-    public UserBookDTO update(Long userID, String isbn, Long lastReadTo, UserBooks.Status status) {
+    public UserBookDTO update(Long userID, String isbn, Long lastReadTo) {
         UserBookId userBookID = new UserBookId(userID, isbn);
         Book book = BooksJavaFunctions.findBook(bookRepository, isbn);
         Long bookPages = book.getBookLength();
@@ -119,12 +120,9 @@ public class UserBookService {
             if(currentStatus != UserBooks.Status.Owned && currentStatus != UserBooks.Status.Rented) {
                 throw new ConflictException(ExceptionMessages.BOOK_IS_NOT_AVAILABLE_TO_USER);
             }
-            if(status != currentStatus) {
-                throw new BadRequestException(ExceptionMessages.INVALID_READING_STATUS);
-            }
         }
         else {
-            if (status != UserBooks.Status.Wishlisted && status != UserBooks.Status.PreviouslyOwned && status != UserBooks.Status.Read) {
+            if (currentStatus != UserBooks.Status.Wishlisted && currentStatus != UserBooks.Status.PreviouslyOwned && currentStatus != UserBooks.Status.Read) {
                 throw new BadRequestException(ExceptionMessages.INVALID_READING_STATUS);
             }
         }
@@ -134,14 +132,14 @@ public class UserBookService {
                  if(lastReadTo>bookPages) {
             throw new ConflictException(ExceptionMessages.GIVEN_READ_PAGE_MORE_THAN_AVAILABLE);
         }
-        if(status == UserBooks.Status.PreviouslyOwned || status == UserBooks.Status.Wishlisted) {
+                if(currentStatus == UserBooks.Status.PreviouslyOwned || currentStatus == UserBooks.Status.Wishlisted) {
              throw new ConflictException(ExceptionMessages.CANT_UPDATE_WISHLISTED_PREVIOUSLY_OWNED_LAST_READ_PAGE);
         }
-        userBook.setReadingStatus(status);
         userBook.setLastReadTo(lastReadTo);
+        userBook.setBookLength(bookPages);
         userBook.setReadingPercentage(BooksJavaFunctions.percentageRead(lastReadTo, bookPages));
+        }
 
-    }
         return userBookMapper.toDto(userBookRepository.save(userBook));
     }
 

@@ -1,10 +1,10 @@
-package com.books.spring.Models;
+package com.books.spring.models;
 
 import java.math.BigDecimal;
 import java.util.*;
 import org.hibernate.annotations.*;
 
-import com.books.spring.Misc.EncryptColumnConverter;
+import com.books.spring.misc.EncryptColumnConverter;
 
 import jakarta.persistence.*;
 import lombok.*;

@@ -1,5 +1,5 @@
 
-package com.books.spring.Misc;
+package com.books.spring.misc;
 
 import java.io.Serializable;
 import lombok.*;

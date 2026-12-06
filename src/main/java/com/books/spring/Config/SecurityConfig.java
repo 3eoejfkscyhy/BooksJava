@@ -1,4 +1,4 @@
-package com.books.spring.Config;
+package com.books.spring.config;
 
 import org.springframework.context.annotation.*;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;

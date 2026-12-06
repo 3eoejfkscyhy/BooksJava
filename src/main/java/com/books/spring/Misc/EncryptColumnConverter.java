@@ -1,4 +1,4 @@
-package com.books.spring.Misc;
+package com.books.spring.misc;
 
 import jakarta.persistence.*;
 import java.util.Base64;

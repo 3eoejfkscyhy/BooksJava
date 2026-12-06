@@ -1,13 +1,14 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
-import com.books.spring.DTOs.UserBookDTO;
-import com.books.spring.Models.UserBooks;
-import com.books.spring.Services.UserBookService;
+import com.books.spring.dtos.UserBookDTO;
+import com.books.spring.dtos.UserBookCreateDTO;
+import com.books.spring.misc.BooksJavaConstants.Paths;
+import com.books.spring.services.UserBookService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import com.books.spring.Misc.BooksJavaConstants.Paths;
 
 import java.util.List;
 
@@ -29,13 +30,13 @@ public class UserBookController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public UserBookDTO create(@Valid @RequestBody UserBookDTO dto) {
+    public UserBookDTO create(@Valid @RequestBody UserBookCreateDTO dto) {
         return userBookService.create(dto);
     } 
 
-    @PutMapping("/user/{userID}/book/{isbn}/status")
-    public UserBookDTO update(@PathVariable Long userID, @PathVariable String isbn,@RequestParam(required = false) Long lastReadTo, @RequestParam UserBooks.Status status) {
-        return userBookService.update(userID, isbn, lastReadTo, status);
+    @PutMapping("/user/{userID}/book/{isbn}/readTo")
+    public UserBookDTO update(@PathVariable Long userID, @PathVariable String isbn, @RequestParam Long lastReadTo) {
+        return userBookService.update(userID, isbn, lastReadTo);
     }
 
     @DeleteMapping("/user/{userID}/book/{isbn}")

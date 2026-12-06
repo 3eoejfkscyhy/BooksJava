@@ -1,9 +1,10 @@
-package com.books.spring.Repositories;
+package com.books.spring.repositories;
 
-import com.books.spring.Models.Genre;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
+import com.books.spring.models.Genre;
 
 @Repository 
 public interface GenreRepository extends JpaRepository<Genre,Long> {

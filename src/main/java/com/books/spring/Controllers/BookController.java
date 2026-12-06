@@ -1,10 +1,11 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
-import com.books.spring.DTOs.BookDTO;
-import com.books.spring.DTOs.FreePeriodDTO;
-import com.books.spring.Exception.ConflictException;
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Services.BookService;
+import com.books.spring.dtos.BookDTO;
+import com.books.spring.dtos.FreePeriodDTO;
+import com.books.spring.exception.ConflictException;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.services.BookService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

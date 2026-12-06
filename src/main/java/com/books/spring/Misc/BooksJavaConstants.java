@@ -1,4 +1,4 @@
-package com.books.spring.Misc;
+package com.books.spring.misc;
 
 public final class BooksJavaConstants {
     private BooksJavaConstants() {}
@@ -88,7 +88,7 @@ public final class BooksJavaConstants {
         public static final String GENRE_NAME_REQUIRED =  "Genre name is mandatory";
         public static final String GENRE_NAME_SIZE_VALID =  "Genre name must be between 2 and 50 characters";
 
-         public static final String LAST_READ_PAGE_REQUIRED =  "The last read page is required";
+          public static final String BOOK_STATUS_REQUIRED =  "The status of the book is required";
 
         private ValidationMessages() {}
     }

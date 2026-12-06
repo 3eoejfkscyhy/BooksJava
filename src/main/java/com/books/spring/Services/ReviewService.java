@@ -1,15 +1,16 @@
-package com.books.spring.Services;
+package com.books.spring.services;
 
-import com.books.spring.DTOs.ReviewDTO;
-import com.books.spring.DTOs.ReviewChangeDTO;
-import com.books.spring.Mappers.ReviewMapper;
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
-import com.books.spring.Models.Review;
-import com.books.spring.Repositories.*;
+import com.books.spring.dtos.ReviewChangeDTO;
+import com.books.spring.dtos.ReviewDTO;
+import com.books.spring.exception.*;
+import com.books.spring.mappers.ReviewMapper;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.models.Review;
+import com.books.spring.repositories.*;
+
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import com.books.spring.Exception.*;
 
 import java.time.LocalDate;
 import java.util.*;

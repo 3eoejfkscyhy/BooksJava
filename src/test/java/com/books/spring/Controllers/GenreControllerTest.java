@@ -1,4 +1,4 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -11,10 +11,11 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.*;
 import java.util.*;
 import org.springframework.test.web.servlet.MockMvc;
-import com.books.spring.DTOs.GenreDTO;
-import com.books.spring.Exception.*;
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Services.GenreService;
+
+import com.books.spring.dtos.GenreDTO;
+import com.books.spring.exception.*;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.services.GenreService;
 
 @WebMvcTest(GenreController.class)
 class GenreControllerTest {

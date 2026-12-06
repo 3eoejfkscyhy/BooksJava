@@ -1,4 +1,4 @@
-package com.books.spring.Services;
+package com.books.spring.services;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -10,13 +10,15 @@ import java.util.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
-import com.books.spring.DTOs.UserDTO;
-import com.books.spring.Exception.NotFoundException;
-import com.books.spring.Mappers.UserMapper;
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
-import com.books.spring.Misc.BooksJavaFunctions;
-import com.books.spring.Models.User;
-import com.books.spring.Repositories.UserRepository;
+
+import com.books.spring.dtos.UserDTO;
+import com.books.spring.exception.NotFoundException;
+import com.books.spring.mappers.UserMapper;
+import com.books.spring.misc.BooksJavaFunctions;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.models.User;
+import com.books.spring.repositories.UserRepository;
+
 import jakarta.validation.*;
 
 @ExtendWith(MockitoExtension.class)

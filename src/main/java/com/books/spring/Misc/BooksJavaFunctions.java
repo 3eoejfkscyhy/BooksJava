@@ -1,17 +1,16 @@
-package com.books.spring.Misc;
+package com.books.spring.misc;
 
-import com.books.spring.Models.*;
-import com.books.spring.Repositories.BookRepository;
-import com.books.spring.Repositories.UserRepository;
+import com.books.spring.dtos.*;
+import com.books.spring.exception.*;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.models.*;
+import com.books.spring.repositories.BookRepository;
+import com.books.spring.repositories.UserRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
-
-import com.books.spring.DTOs.*;
-import com.books.spring.Exception.*;
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
 
 
 public class BooksJavaFunctions {

@@ -1,9 +1,9 @@
-package com.books.spring.DTOs;
+package com.books.spring.dtos;
 
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
-import com.books.spring.Misc.BooksJavaConstants.*;
+import com.books.spring.misc.BooksJavaConstants.*;
 
 public record ReviewChangeDTO (
     @NotBlank(message = ValidationMessages.HEADLINE_REQUIRED)

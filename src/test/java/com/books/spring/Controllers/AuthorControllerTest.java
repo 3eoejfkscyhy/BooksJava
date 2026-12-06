@@ -1,4 +1,4 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -12,10 +12,11 @@ import org.springframework.test.context.bean.override.mockito.*;
 import java.time.LocalDate;
 import java.util.*;
 import org.springframework.test.web.servlet.MockMvc;
-import com.books.spring.DTOs.AuthorDTO;
-import com.books.spring.Exception.NotFoundException;
-import com.books.spring.Misc.BooksJavaConstants.*;
-import com.books.spring.Services.AuthorService;
+
+import com.books.spring.dtos.AuthorDTO;
+import com.books.spring.exception.NotFoundException;
+import com.books.spring.misc.BooksJavaConstants.*;
+import com.books.spring.services.AuthorService;
 
 @WebMvcTest(AuthorController.class)
 class AuthorControllerTest {

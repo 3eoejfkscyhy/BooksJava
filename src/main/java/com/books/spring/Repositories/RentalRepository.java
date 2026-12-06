@@ -1,10 +1,11 @@
-package com.books.spring.Repositories;
+package com.books.spring.repositories;
 
-import com.books.spring.Models.Rental;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+
+import com.books.spring.models.Rental;
 
 @Repository
 public interface RentalRepository extends JpaRepository<Rental, Long> {

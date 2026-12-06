@@ -1,10 +1,10 @@
-package com.books.spring.DTOs;
+package com.books.spring.dtos;
 
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 import java.util.Set;
 
-import com.books.spring.Misc.BooksJavaConstants.*;
+import com.books.spring.misc.BooksJavaConstants.*;
 
 public record AuthorDTO(
   Long authorID,

@@ -1,15 +1,15 @@
-package com.books.spring.Controllers;
+package com.books.spring.controllers;
 
-import com.books.spring.DTOs.*;
-import com.books.spring.Exception.BadRequestException;
-import com.books.spring.Services.UserService;
+import com.books.spring.dtos.*;
+import com.books.spring.exception.BadRequestException;
+import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
+import com.books.spring.misc.BooksJavaConstants.Paths;
+import com.books.spring.services.UserService;
+
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import com.books.spring.Misc.BooksJavaConstants.ExceptionMessages;
-import com.books.spring.Misc.BooksJavaConstants.Paths;
 
 import java.math.BigDecimal;
 import java.util.List;
