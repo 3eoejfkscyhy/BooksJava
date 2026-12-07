@@ -136,7 +136,7 @@ public class IntegrationTests {
       Book bookAfterMethod = bookRepository.findById("9781101999042").orElse(null);
       assertThat(bookAfterMethod.getFreeFrom()).isNotNull();
       assertThat(bookAfterMethod.getFreeUntil()).isNotNull();
-      
+       assertThatThrownBy(()->bookService.setFreePeriod("9781101999042", freePeriod)).isInstanceOf((ConflictException.class)).hasMessage(ExceptionMessages.BOOK_CANT_SET_FREE_ALREADY_FREE);
     }
 
       @Test 
@@ -148,6 +148,7 @@ public class IntegrationTests {
       Book bookAfterMethod = bookRepository.findById("9781101999042").orElse(null);
       assertThat(bookAfterMethod.getFreeFrom()).isNull();
       assertThat(bookAfterMethod.getFreeUntil()).isNull();
+      assertThatThrownBy(()->bookService.removeFreePeriod("9781101999042")).isInstanceOf((ConflictException.class)).hasMessage(ExceptionMessages.BOOK_CANT_REMOVE_FREE_BOOK_NOT_FREE);
     }
     
 }

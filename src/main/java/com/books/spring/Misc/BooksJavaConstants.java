@@ -35,6 +35,9 @@ public final class BooksJavaConstants {
         public static final String INVALID_READING_STATUS = "This book cannot accept this status";
         public static final String CANNOT_DELETE_RENTED_BOOK = "Rented books cannot be removed from user association";
 
+        public static final String BOOK_CANT_SET_FREE_ALREADY_FREE =  "Cannot set a free period to a book that already has one";
+        public static final String BOOK_CANT_REMOVE_FREE_BOOK_NOT_FREE =  "Cannot remove the free period from a book that isn't free";
+
         private ExceptionMessages() {}
     }
 
@@ -88,7 +91,9 @@ public final class BooksJavaConstants {
         public static final String GENRE_NAME_REQUIRED =  "Genre name is mandatory";
         public static final String GENRE_NAME_SIZE_VALID =  "Genre name must be between 2 and 50 characters";
 
-          public static final String BOOK_STATUS_REQUIRED =  "The status of the book is required";
+        public static final String BOOK_STATUS_REQUIRED =  "The status of the book is required";
+
+       
 
         private ValidationMessages() {}
     }

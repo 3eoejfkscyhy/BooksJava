@@ -99,6 +99,10 @@ public class BookService {
         if(!dto.freeFrom().isBefore(dto.freeUntil())) {
             throw new BadRequestException(ExceptionMessages.FREE_PERIOD_MUST_BEGIN_BEFORE_END);
         }
+        if(book.isFree())
+        {
+           throw new ConflictException(ExceptionMessages.BOOK_CANT_SET_FREE_ALREADY_FREE);
+        }
 
         book.setFreeFrom(dto.freeFrom());
         book.setFreeUntil(dto.freeUntil());
@@ -107,6 +111,10 @@ public class BookService {
 
     public BookDTO removeFreePeriod(String isbn) {
         Book book = BooksJavaFunctions.findBook(bookRepository,isbn);
+        if(!book.isFree())
+        {
+           throw new ConflictException(ExceptionMessages.BOOK_CANT_REMOVE_FREE_BOOK_NOT_FREE);
+        }
         book.setFreeFrom(null);
         book.setFreeUntil(null);
         return bookMapper.toDto(bookRepository.save(book));
