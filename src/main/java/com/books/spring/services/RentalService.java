@@ -13,8 +13,10 @@ import com.books.spring.repositories.*;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -41,12 +43,17 @@ public class RentalService {
 
     public RentalDTO create(RentalRequestDTO dto) {
         Rental rental = new Rental();
-        User user = BooksJavaFunctions.findUser(userRepository,dto.userID());
+        User user = userRepository.findByUserIDForUpdate(dto.userID())
+                .orElseThrow(() -> new NotFoundException(
+                        ExceptionMessages.GIVEN_USER_NOT_FOUND.formatted(dto.userID())));
         Book book = BooksJavaFunctions.findBook(bookRepository,dto.isbn());
+
+        BigDecimal price = book.isFree() ? BigDecimal.ZERO : book.getRentalPrice();
+
         if(book.getBookType() != Book.BookType.EBook) {
             throw new BadRequestException(ExceptionMessages.ONLY_EBOOKS_ARE_RENTABLE);
         }
-        if(user.getBalance().compareTo(book.getRentalPrice()) < 0) {
+        if(user.getBalance().compareTo(price) < 0) {
             throw new BadRequestException( ExceptionMessages.INSUFFICIENT_BALANCE_TO_RENT);
         }
         if(rentalRepository.existsActiveRental(user.getUserID(), book.getIsbn(), Rental.RentalStatus.Active)) {
@@ -61,7 +68,7 @@ public class RentalService {
         rental.setStatus(Rental.RentalStatus.Active);
         UserBook.Status previousStatus = userBookService.markRented(user.getUserID(), book.getIsbn());
         rental.setPreviousStatus(previousStatus);
-        user.setBalance(user.getBalance().subtract(book.getRentalPrice()));
+        user.setBalance(user.getBalance().subtract(price));
         userRepository.save(user);
         return rentalMapper.toDto(rentalRepository.save(rental));
     }
@@ -69,7 +76,7 @@ public class RentalService {
     public RentalDTO returnBook(Long rentalID) {
         Rental rental = findRental(rentalID);
 
-        if(rental.getStatus() == Rental.RentalStatus.Returned) {
+        if(rental.getStatus() == Rental.RentalStatus.Active) {
             throw new ConflictException(ExceptionMessages.USER_ALREADY_HAS_RETURNED_BOOK);
         }
 
@@ -77,6 +84,18 @@ public class RentalService {
         rental.setStatus(Rental.RentalStatus.Returned);
         userBookService.restoreStatus(rental.getUser().getUserID(), rental.getBook().getIsbn(), rental.getPreviousStatus());
         return rentalMapper.toDto(rentalRepository.save(rental));
+    }
+
+    @Scheduled(fixedDelay = 60000)
+    public void expireOverdueRental() {
+        LocalDateTime now = LocalDateTime.now();
+        List<Rental> overdueRentals = rentalRepository.findAllByStatusAndDueAtLessThanEqualAndIsDeletedFalse(Rental.RentalStatus.Active, now);
+
+        for(Rental rental : overdueRentals) {
+            rental.setStatus(Rental.RentalStatus.Expired);
+            userBookService.restoreStatus(rental.getUser().getUserID(), rental.getBook().getIsbn(), rental.getPreviousStatus());
+            rentalRepository.save(rental);
+        }
     }
 
      public void delete(Long rentalID) {

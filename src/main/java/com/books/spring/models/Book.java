@@ -47,6 +47,10 @@ public class Book {
         return freeFrom != null && freeUntil != null && !now.isBefore(freeFrom) && now.isBefore(freeUntil);
     }
 
+    public boolean hasFreePeriod() {
+        return freeFrom != null && freeUntil != null;
+    }
+
     @Builder.Default
     @OnDelete(action = OnDeleteAction.CASCADE)
     @OneToMany(mappedBy = "book", orphanRemoval = true)

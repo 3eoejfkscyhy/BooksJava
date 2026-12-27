@@ -48,7 +48,7 @@ public class Rental {
     @JoinColumn(name = "book_isbn", nullable = false)
     private Book book;
 
-    public enum RentalStatus { Active, Returned }
+    public enum RentalStatus { Active, Returned, Expired }
 
     @Builder.Default
     @Column(name = "is_deleted", nullable = false)

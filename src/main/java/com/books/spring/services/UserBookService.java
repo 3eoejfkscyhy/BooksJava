@@ -14,6 +14,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -33,8 +34,11 @@ public class UserBookService {
     }
 
     public UserBookDTO purchase(long userID, String isbn) {
-        User user = BooksJavaFunctions.findUser(userRepository,userID);
+        User user = userRepository.findByUserIDForUpdate(userID)
+                .orElseThrow(() -> new NotFoundException(ExceptionMessages.GIVEN_USER_NOT_FOUND.formatted(userID)));
         Book book = BooksJavaFunctions.findBook(bookRepository,isbn);
+
+        BigDecimal price = book.isFree() ? BigDecimal.ZERO : book.getPrice();
 
         if(book.getBookType() != Book.BookType.EBook) {
             throw new BadRequestException(ExceptionMessages.ONLY_EBOOK_CAN_BE_PURCHASED);
@@ -46,11 +50,11 @@ public class UserBookService {
         if(userBook != null && (userBook.getReadingStatus() != UserBook.Status.Wishlisted && userBook.getReadingStatus() != UserBook.Status.PreviouslyOwned) && !userBook.getIsDeleted()) {
             throw new ConflictException(ExceptionMessages.BOOK_IS_ALREADY_OWNED_BY_USER);
         }
-        if(user.getBalance().compareTo(book.getPrice()) < 0) {
+        if(user.getBalance().compareTo(price) < 0) {
             throw new BadRequestException(ExceptionMessages.INSUFFICIENT_BALANCE);
         }
 
-        user.setBalance(user.getBalance().subtract(book.getPrice()));
+        user.setBalance(user.getBalance().subtract(price));
         userRepository.save(user);
 
         if(userBook == null) {
