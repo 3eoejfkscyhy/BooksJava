@@ -12,5 +12,4 @@ class ApplicationTests {
 	void contextLoads() {
 	}
 
-
 }

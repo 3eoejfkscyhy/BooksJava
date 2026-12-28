@@ -3,6 +3,7 @@ package com.books.spring.controllers;
 import com.books.spring.dtos.UserBookDTO;
 import com.books.spring.dtos.UserBookCreateDTO;
 import com.books.spring.misc.BooksJavaConstants.Paths;
+import com.books.spring.models.UserBook.Status;
 import com.books.spring.services.UserBookService;
 
 import jakarta.validation.Valid;
@@ -34,9 +35,9 @@ public class UserBookController {
         return userBookService.create(dto);
     } 
 
-    @PutMapping("/user/{userID}/book/{isbn}/readTo")
-    public UserBookDTO update(@PathVariable Long userID, @PathVariable String isbn, @RequestParam Long lastReadTo) {
-        return userBookService.update(userID, isbn, lastReadTo);
+    @PutMapping("/user/{userID}/book/{isbn}")
+    public UserBookDTO update(@PathVariable Long userID, @PathVariable String isbn, @RequestParam(required = false) Status readingStatus, @RequestParam(required = false) Long lastReadTo) {
+        return userBookService.update(userID, isbn,readingStatus, lastReadTo);
     }
 
     @DeleteMapping("/user/{userID}/book/{isbn}")

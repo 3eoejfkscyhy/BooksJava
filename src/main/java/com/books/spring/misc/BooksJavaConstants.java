@@ -38,6 +38,8 @@ public final class BooksJavaConstants {
         public static final String BOOK_CANT_SET_FREE_ALREADY_FREE =  "Cannot set a free period to a book that already has one";
         public static final String BOOK_CANT_REMOVE_FREE_BOOK_NOT_FREE =  "Cannot remove the free period from a book that isn't free";
 
+        public static final String CANNOT_UPDATE_LAST_READ_TO_AND_STATUS_AT_THE_SAME_TIME = "Cannot update last read to and status of an user book connection at the same time";
+        public static final String  CANNOT_CHANGE_READING_STATUS_OF_RENTED_BOOK_THROUGH_UPDATE = "Cannot change the status of a rented book through update";
         private ExceptionMessages() {}
     }
 

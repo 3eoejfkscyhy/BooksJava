@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import com.books.spring.models.Rental;
 
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -25,4 +26,5 @@ public interface RentalRepository extends JpaRepository<Rental, Long> {
                          @Param("status") Rental.RentalStatus status);
 
     List<Rental> findAllByStatusAndDueAtLessThanEqualAndIsDeletedFalse(Rental.RentalStatus status, LocalDateTime now);
+    List<Rental> findByUser_UserID(Long userID);
 }

@@ -58,21 +58,19 @@ public class IntegrationTests {
 
   @Test 
   public void rentingABook()
-  {
+  { 
     BigDecimal userStartingBalance =  new BigDecimal(25.30);
     Book book = new Book("9781101999042","This Book Loves You",240L,"English",new BigDecimal(12.15),new BigDecimal(4.84),null,null,null,null,null,null,null,BookType.EBook);
     User user = new User(3L,"DavdKng","DaveIdKing283@Gmail.com","DaveDaveBIAB","Hmmm?",new BigDecimal(25.30),null,null,null);
-    RentalRequestDTO gcb = new RentalRequestDTO(user.getUserID(), book.getIsbn());
+    RentalRequestDTO rrD = new RentalRequestDTO(user.getUserID(), book.getIsbn());
     UserBookId id = new UserBookId(3L,"9781101999042");
     UserBook userBook = new UserBook(user, book, UserBook.Status.Rented, 0L, book.getBookLength(), BooksJavaFunctions.percentageRead(0, book.getBookLength()), false);
-     Rental rentedRental = new Rental(0L,LocalDateTime.now(),LocalDateTime.now().plusDays(ValidationRules.RENTAL_LENGHT),null,RentalStatus.Active,Status.Wishlisted,user,book,false);
-    when(userRepository.findByUserID(3L)).thenReturn(Optional.of(user));
+    Rental rentedRental = new Rental(0L,LocalDateTime.now(),LocalDateTime.now().plusDays(ValidationRules.RENTAL_LENGHT),null,RentalStatus.Active,Status.Wishlisted,user,book,false);
+    when(userRepository.findByUserIDForUpdate(3L)).thenReturn(Optional.of(user));
     when(bookRepository.findById("9781101999042")).thenReturn(Optional.of(book));
     when(userBookRepository.findById(id)).thenReturn(Optional.of(userBook));
     when(rentalRepository.findById(1L)).thenReturn(Optional.of(rentedRental));
-    when(rentalRepository.existsActiveRental(user.getUserID(), book.getIsbn(), Rental.RentalStatus.Active)).thenReturn(false);
-    when(userBookServiceNotInject.markRented(user.getUserID(), book.getIsbn())).thenReturn(Status.Wishlisted);
-    rentalService.create(gcb);
+    rentalService.create(rrD);
     UserBook userBooks = userBookRepository.findById(id).orElse(null);
     assertEquals(UserBook.Status.Rented,userBooks.getReadingStatus());
     Rental rental = rentalRepository.findById(1L).orElse(null);
@@ -82,6 +80,9 @@ public class IntegrationTests {
     assertThat(rental.getDueAt()).isNotNull();
     assertThat(rental.getReturnedAt()).isNull();
     assertEquals(userStartingBalance.subtract(book.getRentalPrice()), user.getBalance());
+
+    when(rentalRepository.existsActiveRental(user.getUserID(), book.getIsbn(), Rental.RentalStatus.Active)).thenReturn(true);
+    assertThatThrownBy(()->rentalService.create(rrD)).isInstanceOf((ConflictException.class)).hasMessage(ExceptionMessages.USER_HAS_BOOK_RENTED_ALREADY);
   }
 
   @Test 
@@ -93,7 +94,7 @@ public class IntegrationTests {
       UserBook userBook = new UserBook(user, book, UserBook.Status.PreviouslyOwned, 0L, book.getBookLength(), BooksJavaFunctions.percentageRead(0, book.getBookLength()), false);
       Rental rentedRental = new Rental(0L,LocalDateTime.now(),LocalDateTime.now().plusDays(ValidationRules.RENTAL_LENGHT),null,RentalStatus.Active,Status.Wishlisted,user,book,false);
       when(userBookRepository.findById(id)).thenReturn(Optional.of(userBook));
-      when(rentalRepository.findById(1L)).thenReturn(Optional.of(rentedRental));
+       when(rentalRepository.findById(1L)).thenReturn(Optional.of(rentedRental));
       rentalService.returnBook(1L);
       UserBook userBooks = userBookRepository.findById(id).orElse(null);
       assertEquals(UserBook.Status.PreviouslyOwned,userBooks.getReadingStatus());
@@ -116,7 +117,7 @@ public class IntegrationTests {
       User user = new User(3L,"DavdKng","DaveIdKing283@Gmail.com","DaveDaveBIAB","Hmmm?",new BigDecimal(25.30),null,null,null);
       UserBookId id = new UserBookId(3L,"9781101999042");
       UserBook userBook = new UserBook(user, book, UserBook.Status.Wishlisted, 0L, book.getBookLength(), BooksJavaFunctions.percentageRead(0, book.getBookLength()), false);
-      when(userRepository.findByUserID(3L)).thenReturn(Optional.of(user));
+      when(userRepository.findByUserIDForUpdate(3L)).thenReturn(Optional.of(user));
       when(bookRepository.findById("9781101999042")).thenReturn(Optional.of(book));
       when(userBookRepository.findById(id)).thenReturn(Optional.of(userBook));
       userBookService.purchase(3L, "9781101999042");
@@ -127,7 +128,7 @@ public class IntegrationTests {
     
     }
       @Test 
-    public void settingAFreeTrialForABook()
+    public void settingAFreeTrialForABookAndFailingToSetAFreeTrialForAFreeTrialedBook()
     {
       Book book = new Book("9781101999042","This Book Loves You",240L,"English",new BigDecimal(12.15),new BigDecimal(4.84),null,null,null,null,null,null,null,BookType.EBook);
       FreePeriodDTO freePeriod = new FreePeriodDTO(LocalDateTime.now(), LocalDateTime.now().plusDays(7));
@@ -140,7 +141,7 @@ public class IntegrationTests {
     }
 
       @Test 
-    public void removingAFreeTrialFromABook()
+    public void removingAFreeTrialFromABookAndFailingToRemoveFreeTrialFromANonFreeBook()
     {
     Book book = new Book("9781101999042","This Book Loves You",240L,"English",new BigDecimal(12.15),new BigDecimal(4.84),LocalDateTime.now(), LocalDateTime.now().plusDays(7),null,null,null,null,null,BookType.EBook);
        when(bookRepository.findById("9781101999042")).thenReturn(Optional.of(book));

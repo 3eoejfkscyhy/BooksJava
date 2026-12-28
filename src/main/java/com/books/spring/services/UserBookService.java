@@ -8,6 +8,7 @@ import com.books.spring.misc.BooksJavaFunctions;
 import com.books.spring.misc.UserBookId;
 import com.books.spring.misc.BooksJavaConstants.ExceptionMessages;
 import com.books.spring.models.*;
+import com.books.spring.models.UserBook.Status;
 import com.books.spring.repositories.*;
 
 import jakarta.transaction.Transactional;
@@ -47,7 +48,7 @@ public class UserBookService {
         UserBookId id = new UserBookId(userID, isbn);
         UserBook userBook = userBookRepository.findById(id).orElse(null);
 
-        if(userBook != null && (userBook.getReadingStatus() != UserBook.Status.Wishlisted && userBook.getReadingStatus() != UserBook.Status.PreviouslyOwned) && !userBook.getIsDeleted()) {
+        if(userBook != null && (userBook.getReadingStatus() != UserBook.Status.Wishlisted && userBook.getReadingStatus() != UserBook.Status.PreviouslyOwned && userBook.getReadingStatus() != UserBook.Status.Read) && !userBook.getIsDeleted()) {
             throw new ConflictException(ExceptionMessages.BOOK_IS_ALREADY_OWNED_BY_USER);
         }
         if(user.getBalance().compareTo(price) < 0) {
@@ -61,7 +62,10 @@ public class UserBookService {
             userBook = UserBook.builder()
                     .user(user)
                     .book(book)
-                    .readingStatus(UserBook.Status.Owned)
+                     .bookLength(book.getBookLength())
+                     .readingStatus(UserBook.Status.Owned)
+                     .lastReadTo(0L)
+                     .readingPercentage(BooksJavaFunctions.percentageRead(0L, book.getBookLength()))
                     .build();
         }
         else {
@@ -94,6 +98,7 @@ public class UserBookService {
              userBook = UserBook.builder()
                      .user(user)
                      .book(book)
+                     .bookLength(book.getBookLength())
                      .readingStatus(dto.readingStatus())
                      .lastReadTo(0L)
                      .readingPercentage(BooksJavaFunctions.percentageRead(0L, book.getBookLength()))
@@ -110,7 +115,7 @@ public class UserBookService {
         return userBookMapper.toDto(userBookRepository.save(userBook));
     }
 
-    public UserBookDTO update(Long userID, String isbn, Long lastReadTo) {
+    public UserBookDTO update(Long userID, String isbn,Status readingStatus, Long lastReadTo) {
         UserBookId userBookID = new UserBookId(userID, isbn);
         Book book = BooksJavaFunctions.findBook(bookRepository, isbn);
         Long bookPages = book.getBookLength();
@@ -130,8 +135,12 @@ public class UserBookService {
                 throw new BadRequestException(ExceptionMessages.INVALID_READING_STATUS);
             }
         }
-
-        if(lastReadTo != null)
+        Boolean readingStatusUpdated = readingStatus != null && readingStatus != userBook.getReadingStatus();
+        Boolean lastReadToUpdated = lastReadTo != null && lastReadTo != userBook.getLastReadTo();
+        
+        if(lastReadToUpdated && readingStatusUpdated) throw new ConflictException(ExceptionMessages.CANNOT_UPDATE_LAST_READ_TO_AND_STATUS_AT_THE_SAME_TIME);
+        
+        if(lastReadToUpdated)
         {
                  if(lastReadTo>bookPages) {
             throw new ConflictException(ExceptionMessages.GIVEN_READ_PAGE_MORE_THAN_AVAILABLE);
@@ -143,7 +152,10 @@ public class UserBookService {
         userBook.setBookLength(bookPages);
         userBook.setReadingPercentage(BooksJavaFunctions.percentageRead(lastReadTo, bookPages));
         }
-
+        
+        if(readingStatusUpdated && currentStatus == Status.Rented)  throw new ConflictException(ExceptionMessages.CANNOT_CHANGE_READING_STATUS_OF_RENTED_BOOK_THROUGH_UPDATE);
+        if(readingStatusUpdated && currentStatus != Status.Rented) userBook.setReadingStatus(readingStatus);
+        
         return userBookMapper.toDto(userBookRepository.save(userBook));
     }
 
@@ -160,9 +172,12 @@ public class UserBookService {
         if (userBook == null) {
             userBook = UserBook.builder()
                     .user(user)
-                    .book(book)
-                    .readingStatus(UserBook.Status.Rented)
-                    .build();
+                     .book(book)
+                     .lastReadTo(0L)
+                     .bookLength(book.getBookLength())
+                     .readingStatus(UserBook.Status.Rented)
+                     .readingPercentage(BooksJavaFunctions.percentageRead(0L, book.getBookLength()))
+                     .build();
         } else {
             previousStatus = userBook.getIsDeleted() ? null : userBook.getReadingStatus();
             userBook.setIsDeleted(false);
@@ -191,9 +206,12 @@ public class UserBookService {
             Book book = BooksJavaFunctions.findBook(bookRepository, isbn);
 
             userBook = UserBook.builder()
-                    .user(user)
-                    .book(book)
-                    .build();
+                     .user(user)
+                     .book(book)
+                     .lastReadTo(0L)
+                     .bookLength(book.getBookLength())
+                     .readingPercentage(BooksJavaFunctions.percentageRead(0L, book.getBookLength()))
+                     .build();
         }
 
         userBook.setReadingStatus(previousStatus);

@@ -10,11 +10,18 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping(Paths.RENTAL_PATH)
 @RequiredArgsConstructor
 public class RentalController {
     private final RentalService rentalService;
+
+ @GetMapping("/user/{userID}")
+    public List<RentalDTO> getByUserID(@PathVariable Long userID) {
+        return rentalService.getByUserID(userID);
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

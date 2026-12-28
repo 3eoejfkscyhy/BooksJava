@@ -25,7 +25,7 @@ public interface UserRepository extends JpaRepository<User,Long> {
  boolean existsByUsernameAndUserIDNot(String username, Long userID);
 
  @Lock(LockModeType.PESSIMISTIC_WRITE)
- @Query("SELECT u FROM User WHERE u.userID = :userID")
+ @Query("SELECT u FROM User u WHERE u.userID = :userID")
  Optional<User> findByUserIDForUpdate(@Param("userID") Long userID);
 
 }

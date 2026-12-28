@@ -29,6 +29,7 @@ public class RentalService {
     private final BookRepository bookRepository;
     private final RentalMapper rentalMapper;
     private final UserBookService userBookService;
+    
 
     public List<RentalDTO> getAll() {
         return rentalRepository.findAll().stream()
@@ -39,6 +40,13 @@ public class RentalService {
 
     public RentalDTO getByID(Long rentalID) {
         return rentalMapper.toDto(findRental(rentalID));
+    }
+
+        public List<RentalDTO> getByUserID(Long userID) {
+        return rentalRepository.findByUser_UserID(userID).stream()
+                .filter(rental->!rental.getIsDeleted())
+                .map(rentalMapper::toDto)
+                .toList();
     }
 
     public RentalDTO create(RentalRequestDTO dto) {
@@ -76,7 +84,7 @@ public class RentalService {
     public RentalDTO returnBook(Long rentalID) {
         Rental rental = findRental(rentalID);
 
-        if(rental.getStatus() == Rental.RentalStatus.Active) {
+        if(rental.getStatus() == Rental.RentalStatus.Returned) {
             throw new ConflictException(ExceptionMessages.USER_ALREADY_HAS_RETURNED_BOOK);
         }
 
