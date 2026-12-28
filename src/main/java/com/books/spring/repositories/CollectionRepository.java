@@ -8,8 +8,6 @@ import com.books.spring.models.Collection;
 
 @Repository 
 public interface CollectionRepository extends JpaRepository<Collection,Long> {
-    
-Optional<Collection> findByCollectionName(String collectionName);
-Optional<Collection> findByCollectionID(Long collectionID);
+ Optional<Collection> findByCollectionID(Long collectionID);
  boolean existsByCollectionID(Long collectionID);
 }

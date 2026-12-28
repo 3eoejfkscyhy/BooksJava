@@ -71,7 +71,7 @@ void updateAcceptsTheGenresOwnID()
     when(genreRepository.findByGenreID(1L)).thenReturn(Optional.of(Cookbook));
 
     genreService.update(1L, genreDTO(1L,"Cookbook"));
-    verify(genreRepository,never()).existsByGenreName(any());
+    verify(genreRepository,never()).existsByGenreNameIgnoreCase(any());
     verify(genreRepository).save(Cookbook);
 }
 

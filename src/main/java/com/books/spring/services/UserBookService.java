@@ -48,7 +48,7 @@ public class UserBookService {
         UserBookId id = new UserBookId(userID, isbn);
         UserBook userBook = userBookRepository.findById(id).orElse(null);
 
-        if(userBook != null && (userBook.getReadingStatus() != UserBook.Status.Wishlisted && userBook.getReadingStatus() != UserBook.Status.PreviouslyOwned && userBook.getReadingStatus() != UserBook.Status.Read) && !userBook.getIsDeleted()) {
+        if(userBook != null && (userBook.getReadingStatus() != UserBook.Status.Wishlisted && userBook.getReadingStatus() != UserBook.Status.PreviouslyOwned) && !userBook.getIsDeleted()) {
             throw new ConflictException(ExceptionMessages.BOOK_IS_ALREADY_OWNED_BY_USER);
         }
         if(user.getBalance().compareTo(price) < 0) {
@@ -126,12 +126,12 @@ public class UserBookService {
         UserBook.Status currentStatus = userBook.getReadingStatus();
 
         if(book.getBookType() == Book.BookType.EBook) {
-            if(currentStatus != UserBook.Status.Owned && currentStatus != UserBook.Status.Rented) {
+            if(currentStatus != UserBook.Status.Owned && currentStatus != UserBook.Status.Rented && currentStatus != UserBook.Status.Read) {
                 throw new ConflictException(ExceptionMessages.BOOK_IS_NOT_AVAILABLE_TO_USER);
             }
         }
         else {
-            if (currentStatus != UserBook.Status.Wishlisted && currentStatus != UserBook.Status.PreviouslyOwned && currentStatus != UserBook.Status.Read) {
+            if (currentStatus != UserBook.Status.Wishlisted && currentStatus != UserBook.Status.PreviouslyOwned) {
                 throw new BadRequestException(ExceptionMessages.INVALID_READING_STATUS);
             }
         }

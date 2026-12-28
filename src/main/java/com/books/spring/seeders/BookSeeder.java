@@ -39,7 +39,7 @@ public class BookSeeder implements CommandLineRunner{
   .language("English")
   .price(new BigDecimal("2.00"))
   .bookGenres(addGenres(new String[]{"Biography","Sports memoir"}))
-  .bookAuthors(addAuthors(new String[][]{{"Philippe","Auclair"}}))
+  .bookAuthors(addAuthors(new Long[]{1L}))
           .bookType(Book.BookType.EBook)
           .rentalPrice(new BigDecimal("1.00"))
           .build();
@@ -51,7 +51,7 @@ public class BookSeeder implements CommandLineRunner{
   .language("English")
   .price(new BigDecimal("10.17"))
   .bookGenres(addGenres(new String[]{"Cookbook"}))
-    .bookAuthors(addAuthors(new String[][]{{"Jamie","Oliver"}}))
+    .bookAuthors(addAuthors(new Long[]{2L}))
             .bookType(Book.BookType.PhysicalBook)
             .rentalPrice(null)
   .build();
@@ -64,7 +64,7 @@ public class BookSeeder implements CommandLineRunner{
   .language("Bulgarian")
   .price(new BigDecimal("15.29"))
    .bookGenres(addGenres(new String[]{"Biography","Sports memoir"}))
-   .bookAuthors(addAuthors(new String[][]{{"Hristo","Stoichkov"},{"Philippe","Auclair"}}))
+   .bookAuthors(addAuthors(new Long[]{1L,3L}))
            .bookType(Book.BookType.EBook)
            .rentalPrice(new BigDecimal("10.00"))
   .build();
@@ -78,7 +78,7 @@ public class BookSeeder implements CommandLineRunner{
   .language("English")
   .price(new BigDecimal("47.99"))
   .bookGenres(addGenres(new String[]{"Technical non-fiction"}))
-  .bookAuthors(addAuthors(new String[][]{{"Steve"}}))
+  .bookAuthors(addAuthors(new Long[]{4L}))
           .bookType(Book.BookType.EBook)
           .rentalPrice(new BigDecimal("15.99"))
   .build();
@@ -96,17 +96,13 @@ public class BookSeeder implements CommandLineRunner{
     }
     return tempGenre;
    }
-     private Set<Author> addAuthors(String[][] authorList)
+
+     private Set<Author> addAuthors(Long[] authorList)
    {
-    
     Set <Author> tempAuthor = new HashSet<>();
-    for (String[] givenAuthor: authorList) {
-        if(givenAuthor.length==2)
-    tempAuthor.add(authorRepo.findByfirstNameAndLastName(givenAuthor[0],givenAuthor[1]).orElseThrow(()-> new IllegalStateException("Cannot seed Books: Author '"+ givenAuthor[0] +" "+givenAuthor[1]+"' doesn't exist")));
-        else if(givenAuthor.length==1)
-    tempAuthor.add(authorRepo.findByfirstName(givenAuthor[0]).orElseThrow(()-> new IllegalStateException("Cannot seed Books: Author '"+ givenAuthor[0] +"' doesn't exist")));
-        else continue;
-    }
+    for (Long givenAuthor: authorList)
+    tempAuthor.add(authorRepo.findByAuthorID(givenAuthor).orElseThrow(()-> new IllegalStateException("Cannot seed Books: Author with the ID"+ givenAuthor +" doesn't exist")));
+    
     return tempAuthor;
 }
    

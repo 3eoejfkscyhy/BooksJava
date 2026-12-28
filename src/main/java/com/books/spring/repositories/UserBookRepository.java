@@ -11,5 +11,4 @@ import java.util.List;
 @Repository 
 public interface UserBookRepository extends JpaRepository<UserBook, UserBookId> {
   List<UserBook> findByUser_UserID(Long userID);
-
 }
