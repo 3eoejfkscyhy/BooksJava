@@ -1,0 +1,3 @@
+For the repository tests to run correctly, You need to have a seeded database!
+To seed the database for the repository tests, just run the Application and after it seeds the database, then you can run the repository tests.
+If you don't know how to run the Application, just follow the steps in ImportantNote.txt in the Project folder.

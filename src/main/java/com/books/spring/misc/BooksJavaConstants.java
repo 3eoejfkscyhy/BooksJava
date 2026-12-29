@@ -116,6 +116,8 @@ public final class BooksJavaConstants {
         public static final String USER_BOOK_ALREADY_EXISTS =  "User Books already exists. Skipping seeding user_books.";
         public static final String USER_BOOK_SEEDED =  "User Books succesfully seeded!";
         public static final String USER_ALREADY_EXISTS =  "Users already exists. Skipping seeding users.";
+        public static final String RENTAL_SEEDED =  "Rentals succesfully seeded!"; 
+        public static final String RENTAL_ALREADY_EXISTS =  "Rentals already exists. Skipping seeding rentals.";
         public static final String USER_SEEDED =  "Users successfully seeded!";
         public static final String DECRYPTED_PASSWORD = "The decrypted password for user with the ID %d is %s";
           private LogMessages() {}
@@ -162,6 +164,7 @@ public final class BooksJavaConstants {
         public static final int REVIEW = 5;
         public static final int COLLECTION = 6;
         public static final int USER_BOOK = 7;
+        public static final int RENTAL = 8;
         private SeederOrder() {}
     }
 

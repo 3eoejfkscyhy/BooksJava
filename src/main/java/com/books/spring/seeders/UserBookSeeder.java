@@ -37,7 +37,7 @@ public class UserBookSeeder implements CommandLineRunner{
    UserBook Link1 = UserBook.builder()
   .user(BooksJavaFunctions.findUserSeeder(userRepo,1L))
   .book(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857"))
-  .readingStatus(Status.Owned)
+  .readingStatus(Status.Rented)
   .lastReadTo(30L)
   .bookLength(BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength())
   .readingPercentage(BooksJavaFunctions.percentageRead(30L,BooksJavaFunctions.findBookSeeder(bookRepo,"9788178530857").getBookLength()))
